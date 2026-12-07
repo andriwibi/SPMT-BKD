@@ -10,6 +10,7 @@
       --primary: #1e40af;
       --primary-hover: #2563eb;
       --success: #16a34a;
+      --danger: #dc2626;
       --border: #e2e8f0;
       --text-main: #0f172a;
       --text-muted: #475569;
@@ -32,7 +33,69 @@
       margin: 0 auto;
     }
 
+    /* Tampilan Form Login */
+    .login-wrap {
+      max-width: 420px;
+      margin: 48px auto;
+    }
+
+    .login-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 26px 24px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .login-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .login-box h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--text-main);
+    }
+
+    .login-box p.sub {
+      margin: 6px 0 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .login-error {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .btn-login {
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px;
+      font-size: 15px;
+      background: linear-gradient(135deg, #1e40af, #2563eb);
+      color: #ffffff;
+    }
+
     .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       background: linear-gradient(135deg, #1e40af, #3b82f6);
       color: #ffffff;
       border-radius: 16px;
@@ -49,6 +112,20 @@
       margin: 6px 0 0;
       font-size: 13px;
       opacity: 0.92;
+    }
+
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 14px;
+      font-size: 12px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    .btn-logout:hover {
+      background: rgba(255, 255, 255, 0.28);
     }
 
     .card {
@@ -363,6 +440,11 @@
     }
 
     @media (max-width: 640px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
       .row {
         flex-direction: column;
       }
@@ -387,11 +469,34 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <!-- Halaman Login -->
+  <div class="login-wrap" id="loginScreen">
+    <form class="login-box" onsubmit="handleLogin(event)">
+      <div class="login-badge">BKD Prov. Kalimantan Selatan</div>
+      <h2>Login Aplikasi SPMT</h2>
+      <p class="sub">Silakan masukkan username dan password untuk mengakses aplikasi.</p>
+
+      <label for="loginUser">Username</label>
+      <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="username" required>
+
+      <label for="loginPass">Password</label>
+      <input type="password" id="loginPass" placeholder="Masukkan password" autocomplete="current-password" required>
+
+      <div class="login-error" id="loginError">Username atau password salah. Silakan coba lagi.</div>
+
+      <button type="submit" class="btn-login">Masuk ke Aplikasi</button>
+    </form>
+  </div>
+
+  <!-- Halaman Utama Aplikasi -->
+  <div class="wrap" id="appScreen" style="display: none;">
     <div class="no-print">
       <div class="header">
-        <h1>SPMT - Pegawai Baru Masuk</h1>
-        <p>BKD Prov. Kalimantan Selatan &bull; Kertas F4 &bull; Input Manual &bull; 2 Versi Paraf</p>
+        <div>
+          <h1>SPMT - Pegawai Baru Masuk</h1>
+          <p>BKD Prov. Kalimantan Selatan &bull; Kertas F4 &bull; Input Manual &bull; 2 Versi Paraf</p>
+        </div>
+        <button type="button" class="btn-logout" onclick="handleLogout()">Keluar</button>
       </div>
 
       <div class="card">
@@ -505,6 +610,10 @@
   </div>
 
   <script>
+    const AUTH_USER = "admin";
+    const AUTH_PASS = "bkd2026";
+    const SESSION_KEY = "spmt_bkd_logged_in";
+
     const BULAN_ID = [
       "Januari", "Februari", "Maret", "April", "Mei", "Juni",
       "Juli", "Agustus", "September", "Oktober", "November", "Desember"
@@ -513,6 +622,37 @@
     const LOGO_KALSEL_URL = "https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png";
 
     let pakaiParaf = true;
+
+    function syncAuthView() {
+      const isLoggedIn = sessionStorage.getItem(SESSION_KEY) === "1";
+      document.getElementById("loginScreen").style.display = isLoggedIn ? "none" : "block";
+      document.getElementById("appScreen").style.display = isLoggedIn ? "block" : "none";
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const userInput = document.getElementById("loginUser").value.trim();
+      const passInput = document.getElementById("loginPass").value;
+      const errorEl = document.getElementById("loginError");
+
+      if (userInput === AUTH_USER && passInput === AUTH_PASS) {
+        sessionStorage.setItem(SESSION_KEY, "1");
+        errorEl.style.display = "none";
+        document.getElementById("loginPass").value = "";
+        syncAuthView();
+      } else {
+        errorEl.style.display = "block";
+      }
+    }
+
+    function handleLogout() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("hasil").style.display = "none";
+      document.getElementById("loginUser").value = "";
+      document.getElementById("loginPass").value = "";
+      document.getElementById("loginError").style.display = "none";
+      syncAuthView();
+    }
 
     function getVal(id) {
       return document.getElementById(id).value.trim();
@@ -724,6 +864,8 @@
 
       hasilEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+
+    syncAuthView();
   </script>
 </body>
 </html>

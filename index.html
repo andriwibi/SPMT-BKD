@@ -713,27 +713,27 @@
         <h3>2. Isi Data SPMT</h3>
 
         <label for="noSurat">Nomor SPMT</label>
-        <input type="text" id="noSurat" value="800.1.11/          - Sekr.3-BKD/ 2026">
+        <input type="text" id="noSurat" placeholder="Contoh: 800.1.11/ - Sekr.3-BKD/ 2026">
 
         <div class="section-divider blue">--- Yang Bertanda Tangan (Atasan / Kepala Badan) ---</div>
         <div class="row">
           <div>
             <label for="namaAtas">Nama Atasan</label>
-            <input type="text" id="namaAtas" value="NORYADI, S.E, M.Si">
+            <input type="text" id="namaAtas" placeholder="Masukkan nama atasan">
           </div>
           <div>
             <label for="nipAtas">NIP Atasan</label>
-            <input type="text" id="nipAtas" value="197301271998031002">
+            <input type="text" id="nipAtas" placeholder="Masukkan NIP atasan">
           </div>
         </div>
         <div class="row">
           <div>
             <label for="golAtas">Pangkat/Gol Ruang Atasan</label>
-            <input type="text" id="golAtas" value="Pembina Tingkat I (IV/b)">
+            <input type="text" id="golAtas" placeholder="Contoh: Pembina Tingkat I (IV/b)">
           </div>
           <div>
             <label for="jabAtas">Jabatan Atasan</label>
-            <input type="text" id="jabAtas" value="Kepala Badan Kepegawaian Daerah Provinsi Kalimantan Selatan">
+            <input type="text" id="jabAtas" placeholder="Masukkan jabatan atasan">
           </div>
         </div>
 
@@ -741,62 +741,60 @@
         <div class="row">
           <div>
             <label for="namaBawah">Nama Pegawai Baru</label>
-            <input type="text" id="namaBawah" value="FAJAR REZA FAHLEFI, A. Md">
+            <input type="text" id="namaBawah" placeholder="Masukkan nama pegawai baru">
           </div>
           <div>
             <label for="nipBawah">NIP Pegawai Baru</label>
-            <input type="text" id="nipBawah" value="198607132008011002">
+            <input type="text" id="nipBawah" placeholder="Masukkan NIP pegawai baru">
           </div>
         </div>
         <div class="row">
           <div>
             <label for="golBawah">Pangkat/Golongan Ruang Pegawai</label>
-            <input type="text" id="golBawah" value="Penata / (III.C)">
+            <input type="text" id="golBawah" placeholder="Contoh: Penata / (III.C)">
           </div>
           <div>
             <label for="jabBawah">Jabatan Pegawai Baru</label>
-            <input type="text" id="jabBawah" value="Pengolah Data dan Informasi">
+            <input type="text" id="jabBawah" placeholder="Masukkan jabatan pegawai baru">
           </div>
         </div>
 
         <label for="skNo">Dasar SK Sekretaris Daerah Nomor</label>
-        <input type="text" id="skNo" value="800.1.3.3/ 318 /BKD/2026">
+        <input type="text" id="skNo" placeholder="Masukkan nomor SK">
 
         <div class="row">
           <div>
             <label for="tglSK">Tanggal SK</label>
-            <input type="date" id="tglSK" value="2026-11-23">
+            <input type="date" id="tglSK">
           </div>
           <div>
             <label for="tmt">TMT Mulai Tugas</label>
-            <input type="date" id="tmt" value="2026-12-01">
+            <input type="date" id="tmt">
           </div>
         </div>
 
         <label for="unit">Unit Kerja / Penempatan</label>
-        <input type="text" id="unit" value="Sub Bagian Tata Usaha UPTD Penilaian Kompetensi Aparatur Sipil Negara Badan Kepegawaian Daerah Provinsi Kalimantan Selatan">
+        <input type="text" id="unit" placeholder="Masukkan unit kerja / penempatan">
 
         <div class="row">
           <div>
             <label for="tglSurat">Tanggal SPMT</label>
-            <input type="date" id="tglSurat" value="2026-12-01">
+            <input type="date" id="tglSurat">
           </div>
           <div>
             <label for="kota">Kota SPMT</label>
-            <input type="text" id="kota" value="Banjarbaru">
+            <input type="text" id="kota" placeholder="Contoh: Banjarbaru">
           </div>
         </div>
 
         <label for="tembusan">Tembusan (Enter untuk baris baru)</label>
-        <textarea id="tembusan" rows="3">1. Sekretaris Daerah Provinsi Kalimantan Selatan.
-2. Inspektur Daerah Provinsi Kalimantan Selatan.
-3. Kepala Badan Pengelolaan Keuangan dan Aset Daerah Provinsi Kalimantan Selatan.</textarea>
+        <textarea id="tembusan" rows="3" placeholder="Masukkan daftar tembusan..."></textarea>
 
         <label for="paraf1">Paraf Hierarki - Baris 1</label>
-        <input type="text" id="paraf1" value="Sekretaris">
+        <input type="text" id="paraf1" placeholder="Contoh: Sekretaris">
 
         <label for="paraf2">Paraf Hierarki - Baris 2</label>
-        <input type="text" id="paraf2" value="Kepala Sub Bagian Umum dan Kepegawaian">
+        <input type="text" id="paraf2" placeholder="Contoh: Kepala Sub Bagian Umum dan Kepegawaian">
 
         <button type="button" class="btn-green" onclick="buatSurat()">
           Lihat &amp; Cetak SPMT
@@ -809,7 +807,7 @@
 
   <script>
     const AUTH_USER = "admin";
-    const AUTH_PASS = "Bkd2027";
+    const AUTH_PASS = "bkd2026";
     const SESSION_KEY = "spmt_bkd_logged_in";
 
     const BULAN_ID = [
@@ -896,6 +894,7 @@
     }
 
     function formatJabatanTtd(jabatan) {
+      if (!jabatan) return "";
       const marker = "Provinsi ";
       const idx = jabatan.indexOf(marker);
       if (idx === -1) {

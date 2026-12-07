@@ -16,7 +16,11 @@ button{padding:12px 16px;border:0;border-radius:10px;font-weight:800;cursor:poin
 .kop{display:flex;align-items:center;gap:12px;border-bottom:3px double #000;padding-bottom:8px;text-align:center;justify-content:center}
 .kop img{width:68px;height:78px;object-fit:contain}
 .kop-text{flex:1}.surat table{width:100%;border-collapse:collapse}.surat td{vertical-align:top;padding:1px 2px}
-.paraf-box{border:1px solid #000;width:240px;font-size:10pt}.paraf-box td{border:1px solid #000;padding:4px 6px}
+.paraf-box{border:1px solid #000;width:210px;font-size:10pt}.paraf-box td{border:1px solid #000;padding:4px 6px}
+.paraf-box td.kolom-jabatan{width:135px}
+.paraf-box td.kolom-paraf{width:75px;text-align:center}
+.paraf-box td.baris-sekretaris{height:42px;vertical-align:middle}
+.paraf-box td.baris-kasub{height:42px;vertical-align:middle}
 @media print{@page{size:215mm 330mm;margin:0}body{background:#fff;padding:0}.no-print{display:none!important}.card{box-shadow:none;border:0;padding:0}.wrap{max-width:none}.surat{margin:0;box-shadow:none;border-radius:0}}
 @media(max-width:600px){.row{flex-direction:column}.surat{width:100%;min-height:auto;padding:16px;font-size:11pt;overflow-x:auto}}
 </style></head>
@@ -51,7 +55,7 @@ var pakaiParaf=true;
 function fmtTgl(v){if(!v)return '-';var d=new Date(v);if(isNaN(d))return v;var b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];return d.getDate()+' '+b[d.getMonth()]+' '+d.getFullYear();}
 function setVersi(p){pakaiParaf=p;document.getElementById('btnParaf').className=p?'btn-blue btn-active':'btn-gray';document.getElementById('btnNoParaf').className=!p?'btn-blue btn-active':'btn-gray';if(document.getElementById('hasil').style.display!=='none')buat();}
 function buat(){
-var parafHtml = pakaiParaf ? '<table class="paraf-box"><tr><td colspan="2">Paraf hierarki</td></tr><tr><td>'+document.getElementById('paraf1').value+'</td><td style="width:45%"></td></tr><tr><td>'+document.getElementById('paraf2').value+'</td><td></td></tr></table>' : '<div></div>';
+var parafHtml = pakaiParaf ? '<table class="paraf-box"><tr><td colspan="2">Paraf hierarki</td></tr><tr><td class="kolom-jabatan baris-sekretaris">'+document.getElementById('paraf1').value+'</td><td class="kolom-paraf baris-sekretaris"></td></tr><tr><td class="kolom-jabatan baris-kasub">'+document.getElementById('paraf2').value+'</td><td class="kolom-paraf baris-kasub"></td></tr></table>' : '<div></div>';
 var h=document.getElementById('hasil');h.style.display='block';
 h.innerHTML='<div class="surat">'
 +'<div class="kop"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png" onerror="this.style.display=\'none\'"><div class="kop-text"><div style="font-size:11pt">PEMERINTAH PROVINSI KALIMANTAN SELATAN</div><div style="font-size:14pt;font-weight:bold">BADAN KEPEGAWAIAN DAERAH</div><div style="font-size:9pt">Alamat : Jalan ... Telp (0511) 4772059 Fax 4774870<br>Website : bkd.kalselprov.go.id - e-mail : bkdkalselprov@gmail.com</div></div></div>'

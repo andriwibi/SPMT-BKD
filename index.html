@@ -7,13 +7,46 @@
   <style>
     :root {
       --bg-app: #eef2ff;
+      --bg-grad-1: #dbeafe;
+      --bg-grad-2: #eef2ff;
+      --bg-grad-3: #e0e7ff;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-muted: #f1f5f9;
       --primary: #1e40af;
       --primary-hover: #2563eb;
+      --primary-soft: #eff6ff;
       --success: #16a34a;
+      --warning: #d97706;
       --danger: #dc2626;
       --border: #e2e8f0;
       --text-main: #0f172a;
+      --text-label: #334155;
       --text-muted: #64748b;
+      --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
+      --shadow-login: 0 20px 45px -12px rgba(30, 64, 175, 0.18), 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    body.dark-mode {
+      --bg-app: #0b1120;
+      --bg-grad-1: #0f172a;
+      --bg-grad-2: #0b1120;
+      --bg-grad-3: #111827;
+      --surface: #111827;
+      --surface-soft: #1e293b;
+      --surface-muted: #1f2937;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #22c55e;
+      --warning: #fbbf24;
+      --danger: #f87171;
+      --border: #334155;
+      --text-main: #f1f5f9;
+      --text-label: #cbd5e1;
+      --text-muted: #94a3b8;
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --shadow-login: 0 24px 50px -12px rgba(0, 0, 0, 0.65);
     }
 
     * {
@@ -24,20 +57,21 @@
       margin: 0;
       padding: 16px;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      background: radial-gradient(circle at top left, #dbeafe 0%, #eef2ff 45%, #e0e7ff 100%);
+      background: radial-gradient(circle at top left, var(--bg-grad-1) 0%, var(--bg-grad-2) 45%, var(--bg-grad-3) 100%);
       min-height: 100vh;
       color: var(--text-main);
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .wrap {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
     }
 
     /* === TAMPILAN FORM LOGIN MODERN === */
     .login-wrap {
       max-width: 430px;
-      margin: 44px auto;
+      margin: 36px auto;
       animation: fadeSlideUp 0.45s ease-out;
     }
 
@@ -53,17 +87,16 @@
     }
 
     .login-box {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 20px 45px -12px rgba(30, 64, 175, 0.18), 0 4px 16px rgba(15, 23, 42, 0.05);
+      box-shadow: var(--shadow-login);
     }
 
     .login-banner {
       background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
-      padding: 28px 26px 24px;
+      padding: 26px 26px 22px;
       color: #ffffff;
       text-align: center;
       position: relative;
@@ -75,10 +108,18 @@
       position: absolute;
       width: 180px;
       height: 180px;
-      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, transparent 70%);
       top: -60px;
       right: -50px;
       border-radius: 50%;
+    }
+
+    .login-top-bar {
+      display: flex;
+      justify-content: flex-end;
+      position: relative;
+      z-index: 2;
+      margin-bottom: -14px;
     }
 
     .login-logo {
@@ -118,7 +159,7 @@
     }
 
     .login-body {
-      padding: 24px 28px 30px;
+      padding: 24px 28px 28px;
     }
 
     .input-group {
@@ -130,7 +171,7 @@
     .input-icon {
       position: absolute;
       left: 14px;
-      color: #94a3b8;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       pointer-events: none;
@@ -142,20 +183,14 @@
       padding-right: 44px;
       height: 46px;
       border-radius: 12px;
-      border: 1.8px solid #e2e8f0;
-      background-color: #f8fafc;
-      font-size: 14px;
-      transition: all 0.2s ease;
     }
 
     .input-group input:focus {
-      border-color: #2563eb;
-      background-color: #ffffff;
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16);
     }
 
     .input-group:focus-within .input-icon {
-      color: #2563eb;
+      color: var(--primary-hover);
     }
 
     .toggle-pass {
@@ -165,7 +200,7 @@
       border: none;
       padding: 6px;
       border-radius: 8px;
-      color: #64748b;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -174,8 +209,8 @@
     }
 
     .toggle-pass:hover {
-      color: #1e40af;
-      background-color: #eff6ff;
+      color: var(--primary-hover);
+      background-color: var(--primary-soft);
       opacity: 1;
     }
 
@@ -184,8 +219,8 @@
       margin-top: 14px;
       padding: 11px 14px;
       border-radius: 12px;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(220, 38, 38, 0.35);
       color: var(--danger);
       font-size: 13px;
       font-weight: 600;
@@ -220,7 +255,7 @@
       text-align: center;
       margin-top: 18px;
       font-size: 11.5px;
-      color: #94a3b8;
+      color: var(--text-muted);
     }
 
     /* === TAMPILAN UTAMA APLIKASI === */
@@ -234,6 +269,7 @@
       border-radius: 16px;
       padding: 20px 24px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
     }
 
     .header h1 {
@@ -247,32 +283,105 @@
       opacity: 0.92;
     }
 
-    .btn-logout {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 9px 14px;
-      font-size: 12px;
-      border-radius: 9px;
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .btn-logout:hover {
+    .btn-theme {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 9px 13px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-theme:hover {
       background: rgba(255, 255, 255, 0.28);
+      opacity: 1;
+    }
+
+    .btn-logout {
+      background: rgba(15, 23, 42, 0.28);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 9px 14px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-logout:hover {
+      background: rgba(15, 23, 42, 0.42);
+      opacity: 1;
     }
 
     .card {
-      background: #ffffff;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
       margin-bottom: 16px;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .card h3 {
-      margin: 0 0 12px;
+      margin: 0;
       color: var(--primary);
       font-size: 16px;
+    }
+
+    .db-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-export {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.28);
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .btn-import {
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    .edit-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(217, 119, 6, 0.14);
+      border: 1px solid rgba(217, 119, 6, 0.4);
+      color: var(--warning);
+      font-size: 13px;
+      font-weight: 700;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .section-divider {
@@ -297,11 +406,12 @@
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.4px;
-      color: #334155;
+      color: var(--text-label);
       text-transform: uppercase;
     }
 
     input,
+    select,
     textarea {
       width: 100%;
       padding: 11px 13px;
@@ -309,16 +419,17 @@
       border-radius: 10px;
       font-size: 14px;
       font-family: inherit;
-      background-color: #f8fafc;
+      background-color: var(--surface-soft);
       color: var(--text-main);
       outline: none;
-      transition: border-color 0.2s, background-color 0.2s;
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
     }
 
     input:focus,
+    select:focus,
     textarea:focus {
-      border-color: #3b82f6;
-      background-color: #ffffff;
+      border-color: var(--primary-hover);
+      background-color: var(--surface);
     }
 
     .row {
@@ -341,7 +452,7 @@
     }
 
     button:hover {
-      opacity: 0.95;
+      opacity: 0.94;
     }
 
     .btn-blue {
@@ -350,22 +461,46 @@
     }
 
     .btn-gray {
-      background-color: #e2e8f0;
-      color: #334155;
+      background-color: var(--surface-muted);
+      color: var(--text-label);
+      border: 1px solid var(--border);
     }
 
     .btn-active {
       background-color: var(--primary) !important;
       color: #ffffff !important;
+      border-color: transparent !important;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
     }
 
     .btn-green {
-      width: 100%;
-      margin-top: 18px;
-      padding: 15px;
+      flex: 1;
+      min-width: 200px;
+      padding: 14px 18px;
       font-size: 15px;
       color: #ffffff;
       background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, #1d4ed8, #2563eb);
+      color: #ffffff;
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+
+    .btn-reset {
+      background-color: var(--surface-muted);
+      color: var(--text-label);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      font-size: 14px;
     }
 
     .btn-print {
@@ -373,7 +508,129 @@
       font-size: 15px;
     }
 
-    /* Gaya Dokumen SPMT (Kertas F4: 215mm x 330mm) */
+    /* === REKAP & ARSIP SPMT === */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.6fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 14px;
+    }
+
+    .filter-row label {
+      margin: 0 0 5px;
+    }
+
+    .arsip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .arsip-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      transition: border-color 0.2s;
+    }
+
+    .arsip-item:hover {
+      border-color: var(--primary-hover);
+    }
+
+    .arsip-title {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: var(--text-main);
+    }
+
+    .arsip-meta {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .arsip-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .btn-sm {
+      padding: 8px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-view {
+      background-color: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-edit {
+      background-color: rgba(217, 119, 6, 0.16);
+      color: var(--warning);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+    }
+
+    .btn-del {
+      background-color: rgba(220, 38, 38, 0.14);
+      color: var(--danger);
+      border: 1px solid rgba(220, 38, 38, 0.32);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 13.5px;
+    }
+
+    /* Gaya Dokumen SPMT (Kertas F4: 215mm x 330mm) - Selalu kertas putih resmi */
     .surat {
       width: 215mm;
       min-height: 330mm;
@@ -384,6 +641,7 @@
       font-family: "Times New Roman", Times, serif;
       font-size: 12pt;
       line-height: 1.45;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
     }
 
     .kop {
@@ -549,8 +807,8 @@
       }
 
       body {
-        background: #ffffff;
-        padding: 0;
+        background: #ffffff !important;
+        padding: 0 !important;
       }
 
       .no-print {
@@ -562,14 +820,31 @@
       }
 
       .card {
-        box-shadow: none;
-        border: 0;
-        padding: 0;
-        margin: 0;
+        box-shadow: none !important;
+        border: 0 !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
       }
 
       .surat {
         margin: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .filter-row {
+        grid-template-columns: 1fr;
+      }
+
+      .arsip-item {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
@@ -585,6 +860,11 @@
       .header {
         flex-direction: column;
         align-items: flex-start;
+      }
+
+      .header-actions {
+        width: 100%;
+        justify-content: flex-end;
       }
 
       .row {
@@ -615,6 +895,12 @@
   <div class="login-wrap" id="loginScreen">
     <form class="login-box" onsubmit="handleLogin(event)">
       <div class="login-banner">
+        <div class="login-top-bar">
+          <button type="button" class="btn-theme" onclick="toggleDarkMode()" title="Ganti Mode Gelap / Terang">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">Mode Gelap</span>
+          </button>
+        </div>
         <img
           class="login-logo"
           src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png"
@@ -655,12 +941,10 @@
             title="Intip password"
             aria-label="Intip password"
           >
-            <!-- Ikon Mata Tertutup (Default saat password tersembunyi) -->
             <svg id="iconEyeClosed" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
               <line x1="1" y1="1" x2="23" y2="23"></line>
             </svg>
-            <!-- Ikon Mata Melek (Muncul saat password diintip) -->
             <svg id="iconEyeOpen" style="display: none;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
               <circle cx="12" cy="12" r="3"></circle>
@@ -692,9 +976,15 @@
       <div class="header">
         <div>
           <h1>SPMT - Pegawai Baru Masuk</h1>
-          <p>BKD Prov. Kalimantan Selatan &bull; Kertas F4 &bull; Input Manual &bull; 2 Versi Paraf</p>
+          <p>BKD Prov. Kalimantan Selatan &bull; Kertas F4 &bull; Arsip &amp; Filter Bulanan/Tahunan</p>
         </div>
-        <button type="button" class="btn-logout" onclick="handleLogout()">Keluar</button>
+        <div class="header-actions">
+          <button type="button" class="btn-theme" onclick="toggleDarkMode()" title="Ganti Mode Gelap / Terang">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">Mode Gelap</span>
+          </button>
+          <button type="button" class="btn-logout" onclick="handleLogout()">Keluar</button>
+        </div>
       </div>
 
       <div class="card">
@@ -709,8 +999,13 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" id="formCard">
         <h3>2. Isi Data SPMT</h3>
+
+        <div class="edit-banner" id="editBanner">
+          <span id="editBannerText">Sedang mengedit data SPMT...</span>
+          <button type="button" class="btn-sm btn-gray" onclick="batalEdit()">Batal Edit</button>
+        </div>
 
         <label for="noSurat">Nomor SPMT</label>
         <input type="text" id="noSurat" placeholder="Contoh: 800.1.11/ - Sekr.3-BKD/ 2026">
@@ -796,9 +1091,93 @@
         <label for="paraf2">Paraf Hierarki - Baris 2</label>
         <input type="text" id="paraf2" placeholder="Contoh: Kepala Sub Bagian Umum dan Kepegawaian">
 
-        <button type="button" class="btn-green" onclick="buatSurat()">
-          Lihat &amp; Cetak SPMT
-        </button>
+        <div class="form-actions">
+          <button type="button" class="btn-green" onclick="buatSurat()">
+            Lihat &amp; Cetak SPMT
+          </button>
+          <button type="button" class="btn-save" id="btnSimpanArsip" onclick="simpanSpmt()">
+            Simpan SPMT
+          </button>
+          <button type="button" class="btn-reset" onclick="kosongkanForm()">
+            Kosongkan Form
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. Arsip & Rekap Jumlah SPMT -->
+      <div class="card" id="arsipCard">
+        <div class="card-head">
+          <h3>3. Arsip &amp; Rekap Jumlah SPMT</h3>
+          <div class="db-tools">
+            <button type="button" class="btn-export" onclick="exportDatabaseJson()">
+              Backup JSON
+            </button>
+            <button type="button" class="btn-import" onclick="triggerImportJson()">
+              Upload Database (.json)
+            </button>
+            <input
+              type="file"
+              id="fileImportJson"
+              accept=".json,application/json"
+              style="display: none;"
+              onchange="handleImportJson(event)"
+            >
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">SPMT Sesuai Filter</div>
+            <div class="stat-value" id="statFiltered">0</div>
+            <div class="stat-sub" id="statFilterDesc">Semua periode</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Total Seluruh SPMT</div>
+            <div class="stat-value" id="statTotalAll">0</div>
+            <div class="stat-sub">Tersimpan di browser</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Tahun Terpilih</div>
+            <div class="stat-value" id="statYearCount">0</div>
+            <div class="stat-sub" id="statYearLabel">Semua tahun</div>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div>
+            <label for="filterBulan">Filter Bulan SPMT</label>
+            <select id="filterBulan" onchange="renderArsip()">
+              <option value="">Semua Bulan</option>
+              <option value="01">Januari</option>
+              <option value="02">Februari</option>
+              <option value="03">Maret</option>
+              <option value="04">April</option>
+              <option value="05">Mei</option>
+              <option value="06">Juni</option>
+              <option value="07">Juli</option>
+              <option value="08">Agustus</option>
+              <option value="09">September</option>
+              <option value="10">Oktober</option>
+              <option value="11">November</option>
+              <option value="12">Desember</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterTahun">Filter Tahun SPMT</label>
+            <select id="filterTahun" onchange="renderArsip()">
+              <option value="">Semua Tahun</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterCari">Cari Pegawai / Nomor SPMT</label>
+            <input type="text" id="filterCari" placeholder="Ketik nama atau nomor..." oninput="renderArsip()">
+          </div>
+          <div>
+            <button type="button" class="btn-gray" onclick="resetFilter()">Reset</button>
+          </div>
+        </div>
+
+        <div class="arsip-list" id="arsipList"></div>
       </div>
     </div>
 
@@ -809,6 +1188,8 @@
     const AUTH_USER = "admin";
     const AUTH_PASS = "bkd2026";
     const SESSION_KEY = "spmt_bkd_logged_in";
+    const STORAGE_KEY = "spmt_bkd_arsip_v1";
+    const THEME_KEY = "spmt_bkd_dark_mode";
 
     const BULAN_ID = [
       "Januari", "Februari", "Maret", "April", "Mei", "Juni",
@@ -817,8 +1198,34 @@
 
     const LOGO_KALSEL_URL = "https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png";
 
-    let pakaiParaf = true;
+    const FIELD_IDS = [
+      "noSurat", "namaAtas", "nipAtas", "golAtas", "jabAtas",
+      "namaBawah", "nipBawah", "golBawah", "jabBawah",
+      "skNo", "tglSK", "tmt", "unit", "tglSurat", "kota",
+      "tembusan", "paraf1", "paraf2"
+    ];
 
+    let pakaiParaf = true;
+    let editingId = null;
+
+    /* === MODE GELAP / TERANG === */
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      document.querySelectorAll(".theme-icon").forEach(el => {
+        el.textContent = isDark ? "☀️" : "🌙";
+      });
+      document.querySelectorAll(".theme-label").forEach(el => {
+        el.textContent = isDark ? "Mode Terang" : "Mode Gelap";
+      });
+    }
+
+    function toggleDarkMode() {
+      const nextDark = !document.body.classList.contains("dark-mode");
+      localStorage.setItem(THEME_KEY, nextDark ? "1" : "0");
+      applyTheme(nextDark);
+    }
+
+    /* === LOGIN & LOGOUT === */
     function togglePassword() {
       const passInput = document.getElementById("loginPass");
       const eyeClosed = document.getElementById("iconEyeClosed");
@@ -837,6 +1244,9 @@
       const isLoggedIn = sessionStorage.getItem(SESSION_KEY) === "1";
       document.getElementById("loginScreen").style.display = isLoggedIn ? "none" : "block";
       document.getElementById("appScreen").style.display = isLoggedIn ? "block" : "none";
+      if (isLoggedIn) {
+        renderArsip();
+      }
     }
 
     function handleLogin(event) {
@@ -870,12 +1280,13 @@
       syncAuthView();
     }
 
+    /* === UTILITAS FORM & TANGGAL === */
     function getVal(id) {
       return document.getElementById(id).value.trim();
     }
 
     function escapeHtml(text) {
-      return text
+      return String(text || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
@@ -893,6 +1304,371 @@
       return `${day} ${BULAN_ID[monthIndex]} ${year}`;
     }
 
+    function getFormData() {
+      const data = { pakaiParaf };
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        data[id] = id === "tembusan" ? el.value : el.value.trim();
+      });
+      return data;
+    }
+
+    function fillFormData(data) {
+      FIELD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        el.value = data[id] || "";
+      });
+      setVersi(data.pakaiParaf !== undefined ? Boolean(data.pakaiParaf) : true);
+    }
+
+    function kosongkanForm() {
+      editingId = null;
+      document.getElementById("editBanner").style.display = "none";
+      document.getElementById("btnSimpanArsip").textContent = "Simpan SPMT";
+      FIELD_IDS.forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      setVersi(true);
+    }
+
+    function batalEdit() {
+      kosongkanForm();
+    }
+
+    /* === SIMPAN, EDIT, HAPUS, BACKUP & UPLOAD JSON === */
+    function loadArsip() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveArsipList(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function exportDatabaseJson() {
+      const list = loadArsip();
+      if (list.length === 0) {
+        alert("Belum ada data SPMT di arsip untuk di-backup.");
+        return;
+      }
+
+      const payload = {
+        aplikasi: "SPMT-BKD-KALSEL",
+        versi: 1,
+        exportedAt: new Date().toISOString(),
+        totalData: list.length,
+        data: list
+      };
+
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const today = new Date().toISOString().slice(0, 10);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `arsip-spmt-bkd-${today}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function triggerImportJson() {
+      const inputFile = document.getElementById("fileImportJson");
+      inputFile.value = "";
+      inputFile.click();
+    }
+
+    function normalizeImportedItem(item, index) {
+      const tanggalAcuan = item.tanggalAcuan || item.tglSurat || item.tmt || new Date().toISOString().slice(0, 10);
+      return {
+        id: item.id || `spmt_imp_${Date.now()}_${index}_${Math.random().toString(36).slice(2, 6)}`,
+        pakaiParaf: item.pakaiParaf !== undefined ? Boolean(item.pakaiParaf) : true,
+        noSurat: item.noSurat || "",
+        namaAtas: item.namaAtas || "",
+        nipAtas: item.nipAtas || "",
+        golAtas: item.golAtas || "",
+        jabAtas: item.jabAtas || "",
+        namaBawah: item.namaBawah || "",
+        nipBawah: item.nipBawah || "",
+        golBawah: item.golBawah || "",
+        jabBawah: item.jabBawah || "",
+        skNo: item.skNo || "",
+        tglSK: item.tglSK || "",
+        tmt: item.tmt || "",
+        unit: item.unit || "",
+        tglSurat: item.tglSurat || "",
+        kota: item.kota || "",
+        tembusan: item.tembusan || "",
+        paraf1: item.paraf1 || "",
+        paraf2: item.paraf2 || "",
+        tanggalAcuan,
+        createdAt: item.createdAt || new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function handleImportJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const rawList = Array.isArray(parsed)
+            ? parsed
+            : (parsed && Array.isArray(parsed.data) ? parsed.data : null);
+
+          if (!rawList) {
+            alert("Format file JSON tidak dikenali. Gunakan file JSON backup dari aplikasi SPMT.");
+            return;
+          }
+
+          const importedItems = rawList
+            .filter(item => item && typeof item === "object")
+            .map((item, idx) => normalizeImportedItem(item, idx));
+
+          if (importedItems.length === 0) {
+            alert("File JSON tidak berisi data SPMT yang valid.");
+            return;
+          }
+
+          const currentList = loadArsip();
+          let mode = "merge";
+
+          if (currentList.length > 0) {
+            const replaceAll = confirm(
+              `Ditemukan ${importedItems.length} data SPMT di file JSON.\n\n` +
+              `Klik OK untuk MENIMPA seluruh arsip yang ada saat ini.\n` +
+              `Klik CANCEL untuk MENGGABUNGKAN dengan arsip yang sudah ada.`
+            );
+            mode = replaceAll ? "replace" : "merge";
+          }
+
+          if (mode === "replace") {
+            kosongkanForm();
+            saveArsipList(importedItems);
+            renderArsip();
+            alert(`Berhasil memuat ulang ${importedItems.length} data SPMT.`);
+          } else {
+            const existingIds = new Set(currentList.map(x => x.id));
+            let addedCount = 0;
+
+            importedItems.forEach(item => {
+              let targetItem = item;
+              if (existingIds.has(targetItem.id)) {
+                targetItem = {
+                  ...targetItem,
+                  id: "spmt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7)
+                };
+              }
+              existingIds.add(targetItem.id);
+              currentList.unshift(targetItem);
+              addedCount++;
+            });
+
+            saveArsipList(currentList);
+            renderArsip();
+            alert(`Berhasil menggabungkan ${addedCount} data SPMT ke arsip.`);
+          }
+        } catch (err) {
+          alert("Gagal membaca file JSON. Pastikan file tidak rusak atau salah format.");
+        }
+      };
+
+      reader.readAsText(file);
+    }
+
+    function simpanSpmt() {
+      const data = getFormData();
+      if (!data.noSurat && !data.namaBawah) {
+        alert("Isi minimal Nomor SPMT atau Nama Pegawai Baru sebelum menyimpan.");
+        return;
+      }
+
+      const list = loadArsip();
+      const tanggalAcuan = data.tglSurat || data.tmt || new Date().toISOString().slice(0, 10);
+
+      if (editingId) {
+        const idx = list.findIndex(item => item.id === editingId);
+        if (idx !== -1) {
+          list[idx] = {
+            ...list[idx],
+            ...data,
+            tanggalAcuan,
+            updatedAt: new Date().toISOString()
+          };
+        }
+        editingId = null;
+        document.getElementById("editBanner").style.display = "none";
+        document.getElementById("btnSimpanArsip").textContent = "Simpan SPMT";
+        saveArsipList(list);
+        renderArsip();
+        alert("Perubahan SPMT berhasil disimpan.");
+      } else {
+        const newItem = {
+          id: "spmt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          ...data,
+          tanggalAcuan,
+          createdAt: new Date().toISOString()
+        };
+        list.unshift(newItem);
+        saveArsipList(list);
+        renderArsip();
+        alert("SPMT berhasil disimpan ke arsip.");
+      }
+    }
+
+    function editSpmt(id) {
+      const list = loadArsip();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      editingId = item.id;
+      fillFormData(item);
+      document.getElementById("editBannerText").textContent =
+        `Sedang mengedit SPMT: ${item.namaBawah || "(Tanpa Nama)"} — ${item.noSurat || "(Tanpa Nomor)"}`;
+      document.getElementById("editBanner").style.display = "flex";
+      document.getElementById("btnSimpanArsip").textContent = "Update SPMT";
+      document.getElementById("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function hapusSpmt(id) {
+      const list = loadArsip();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      const label = item.namaBawah || item.noSurat || "data SPMT ini";
+      if (!confirm(`Hapus arsip "${label}"? Tindakan ini tidak bisa dibatalkan.`)) {
+        return;
+      }
+
+      const nextList = list.filter(x => x.id !== id);
+      saveArsipList(nextList);
+
+      if (editingId === id) {
+        kosongkanForm();
+      }
+      renderArsip();
+    }
+
+    function lihatArsip(id) {
+      const list = loadArsip();
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+
+      fillFormData(item);
+      buatSurat(item);
+    }
+
+    function syncTahunOptions(list) {
+      const selectTahun = document.getElementById("filterTahun");
+      const currentVal = selectTahun.value;
+      const yearsSet = new Set();
+
+      list.forEach(item => {
+        const tgl = item.tanggalAcuan || item.tglSurat || item.tmt || "";
+        if (tgl && tgl.length >= 4) {
+          yearsSet.add(tgl.slice(0, 4));
+        }
+      });
+
+      const years = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+      selectTahun.innerHTML = `<option value="">Semua Tahun</option>` +
+        years.map(y => `<option value="${y}">${y}</option>`).join("");
+
+      if (years.includes(currentVal)) {
+        selectTahun.value = currentVal;
+      }
+    }
+
+    function resetFilter() {
+      document.getElementById("filterBulan").value = "";
+      document.getElementById("filterTahun").value = "";
+      document.getElementById("filterCari").value = "";
+      renderArsip();
+    }
+
+    function renderArsip() {
+      const list = loadArsip();
+      syncTahunOptions(list);
+
+      const bulanVal = document.getElementById("filterBulan").value;
+      const tahunVal = document.getElementById("filterTahun").value;
+      const cariVal = document.getElementById("filterCari").value.trim().toLowerCase();
+
+      const filtered = list.filter(item => {
+        const tgl = item.tanggalAcuan || item.tglSurat || item.tmt || "";
+        const itemTahun = tgl.length >= 4 ? tgl.slice(0, 4) : "";
+        const itemBulan = tgl.length >= 7 ? tgl.slice(5, 7) : "";
+
+        if (bulanVal && itemBulan !== bulanVal) return false;
+        if (tahunVal && itemTahun !== tahunVal) return false;
+
+        if (cariVal) {
+          const hay = `${item.namaBawah || ""} ${item.noSurat || ""} ${item.nipBawah || ""} ${item.jabBawah || ""}`.toLowerCase();
+          if (!hay.includes(cariVal)) return false;
+        }
+        return true;
+      });
+
+      const yearCount = tahunVal
+        ? list.filter(item => {
+            const tgl = item.tanggalAcuan || item.tglSurat || item.tmt || "";
+            return tgl.startsWith(tahunVal);
+          }).length
+        : list.length;
+
+      const bulanNama = bulanVal ? BULAN_ID[Number(bulanVal) - 1] : "Semua Bulan";
+      const tahunNama = tahunVal || "Semua Tahun";
+
+      document.getElementById("statFiltered").textContent = filtered.length;
+      document.getElementById("statFilterDesc").textContent = `${bulanNama} • ${tahunNama}`;
+      document.getElementById("statTotalAll").textContent = list.length;
+      document.getElementById("statYearCount").textContent = yearCount;
+      document.getElementById("statYearLabel").textContent = tahunVal ? `Tahun ${tahunVal}` : "Semua tahun";
+
+      const listEl = document.getElementById("arsipList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            Belum ada data SPMT yang cocok dengan filter saat ini.<br>
+            Isi form di atas lalu klik <strong>Simpan SPMT</strong>, atau <strong>Upload Database (.json)</strong> untuk memulihkan arsip.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const tglLabel = formatTanggal(item.tanggalAcuan || item.tglSurat || item.tmt);
+        const versiLabel = item.pakaiParaf === false ? "Tanpa Paraf" : "Pakai Paraf";
+        return `
+          <div class="arsip-item">
+            <div>
+              <div class="arsip-title">${escapeHtml(item.namaBawah || "(Nama Pegawai Belum Diisi)")}</div>
+              <div class="arsip-meta">
+                No: <strong>${escapeHtml(item.noSurat || "-")}</strong> &bull;
+                Tgl: ${escapeHtml(tglLabel)} &bull;
+                ${escapeHtml(item.jabBawah || "-")} &bull;
+                <em>${versiLabel}</em>
+              </div>
+            </div>
+            <div class="arsip-actions">
+              <button type="button" class="btn-sm btn-view" onclick="lihatArsip('${item.id}')">Lihat</button>
+              <button type="button" class="btn-sm btn-edit" onclick="editSpmt('${item.id}')">Edit</button>
+              <button type="button" class="btn-sm btn-del" onclick="hapusSpmt('${item.id}')">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /* === RENDER SURAT SPMT === */
     function formatJabatanTtd(jabatan) {
       if (!jabatan) return "";
       const marker = "Provinsi ";
@@ -941,12 +1717,14 @@
       `;
     }
 
-    function buatSurat() {
-      const noSurat = escapeHtml(getVal("noSurat"));
-      const namaAtasRaw = getVal("namaAtas");
-      const nipAtasRaw = getVal("nipAtas");
-      const golAtasRaw = getVal("golAtas");
-      const jabAtasRaw = getVal("jabAtas");
+    function buatSurat(overrideData) {
+      const src = overrideData || getFormData();
+
+      const noSurat = escapeHtml(src.noSurat);
+      const namaAtasRaw = src.namaAtas || "";
+      const nipAtasRaw = src.nipAtas || "";
+      const golAtasRaw = src.golAtas || "";
+      const jabAtasRaw = src.jabAtas || "";
 
       const namaAtas = escapeHtml(namaAtasRaw);
       const nipAtas = escapeHtml(nipAtasRaw);
@@ -954,21 +1732,21 @@
       const jabAtas = escapeHtml(jabAtasRaw);
       const jabAtasTtdHtml = formatJabatanTtd(jabAtasRaw);
 
-      const namaBawah = escapeHtml(getVal("namaBawah"));
-      const nipBawah = escapeHtml(getVal("nipBawah"));
-      const golBawah = escapeHtml(getVal("golBawah"));
-      const jabBawah = escapeHtml(getVal("jabBawah"));
+      const namaBawah = escapeHtml(src.namaBawah || "");
+      const nipBawah = escapeHtml(src.nipBawah || "");
+      const golBawah = escapeHtml(src.golBawah || "");
+      const jabBawah = escapeHtml(src.jabBawah || "");
 
-      const skNo = escapeHtml(getVal("skNo"));
-      const tglSK = formatTanggal(getVal("tglSK"));
-      const tmt = formatTanggal(getVal("tmt"));
-      const unit = escapeHtml(getVal("unit"));
+      const skNo = escapeHtml(src.skNo || "");
+      const tglSK = formatTanggal(src.tglSK);
+      const tmt = formatTanggal(src.tmt);
+      const unit = escapeHtml(src.unit || "");
 
-      const kota = escapeHtml(getVal("kota"));
-      const tglSurat = formatTanggal(getVal("tglSurat"));
-      const tembusanHtml = escapeHtml(document.getElementById("tembusan").value).replace(/\n/g, "<br>");
-      const paraf1 = getVal("paraf1");
-      const paraf2 = getVal("paraf2");
+      const kota = escapeHtml(src.kota || "");
+      const tglSurat = formatTanggal(src.tglSurat);
+      const tembusanHtml = escapeHtml(src.tembusan || "").replace(/\n/g, "<br>");
+      const paraf1 = src.paraf1 || "";
+      const paraf2 = src.paraf2 || "";
 
       const hasilEl = document.getElementById("hasil");
       hasilEl.style.display = "block";
@@ -1082,6 +1860,7 @@
       hasilEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    applyTheme(localStorage.getItem(THEME_KEY) === "1");
     syncAuthView();
   </script>
 </body>

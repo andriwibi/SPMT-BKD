@@ -13,7 +13,7 @@
       --danger: #dc2626;
       --border: #e2e8f0;
       --text-main: #0f172a;
-      --text-muted: #475569;
+      --text-muted: #64748b;
     }
 
     * {
@@ -23,8 +23,9 @@
     body {
       margin: 0;
       padding: 16px;
-      font-family: Inter, Arial, sans-serif;
-      background-color: var(--bg-app);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #dbeafe 0%, #eef2ff 45%, #e0e7ff 100%);
+      min-height: 100vh;
       color: var(--text-main);
     }
 
@@ -33,64 +34,196 @@
       margin: 0 auto;
     }
 
-    /* Tampilan Form Login */
+    /* === TAMPILAN FORM LOGIN MODERN === */
     .login-wrap {
-      max-width: 420px;
-      margin: 48px auto;
+      max-width: 430px;
+      margin: 44px auto;
+      animation: fadeSlideUp 0.45s ease-out;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .login-box {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 26px 24px;
-      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px -12px rgba(30, 64, 175, 0.18), 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .login-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #3b82f6 100%);
+      padding: 28px 26px 24px;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .login-banner::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(255,255,255,0.16) 0%, transparent 70%);
+      top: -60px;
+      right: -50px;
+      border-radius: 50%;
+    }
+
+    .login-logo {
+      width: 52px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
     }
 
     .login-badge {
       display: inline-block;
-      background: #dbeafe;
-      color: var(--primary);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 10px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      padding: 4px 12px;
       border-radius: 999px;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .login-box h2 {
+    .login-banner h2 {
       margin: 0;
-      font-size: 20px;
-      color: var(--text-main);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
     }
 
-    .login-box p.sub {
-      margin: 6px 0 18px;
+    .login-banner p.sub {
+      margin: 6px 0 0;
       font-size: 13px;
-      color: var(--text-muted);
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.4;
+    }
+
+    .login-body {
+      padding: 24px 28px 30px;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      transition: color 0.2s;
+    }
+
+    .input-group input {
+      padding-left: 42px;
+      padding-right: 44px;
+      height: 46px;
+      border-radius: 12px;
+      border: 1.8px solid #e2e8f0;
+      background-color: #f8fafc;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .input-group input:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+    }
+
+    .input-group:focus-within .input-icon {
+      color: #2563eb;
+    }
+
+    .toggle-pass {
+      position: absolute;
+      right: 10px;
+      background: transparent;
+      border: none;
+      padding: 6px;
+      border-radius: 8px;
+      color: #64748b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .toggle-pass:hover {
+      color: #1e40af;
+      background-color: #eff6ff;
+      opacity: 1;
     }
 
     .login-error {
       display: none;
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 12px;
       background: #fef2f2;
       border: 1px solid #fecaca;
       color: var(--danger);
       font-size: 13px;
       font-weight: 600;
+      align-items: center;
+      gap: 8px;
     }
 
     .btn-login {
       width: 100%;
-      margin-top: 18px;
-      padding: 13px;
+      margin-top: 22px;
+      padding: 14px;
       font-size: 15px;
+      font-weight: 700;
+      border-radius: 12px;
       background: linear-gradient(135deg, #1e40af, #2563eb);
       color: #ffffff;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
     }
 
+    .btn-login:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(37, 99, 235, 0.55);
+      opacity: 1;
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    /* === TAMPILAN UTAMA APLIKASI === */
     .header {
       display: flex;
       align-items: center;
@@ -160,9 +293,10 @@
 
     label {
       display: block;
-      margin: 12px 0 6px;
-      font-size: 12px;
+      margin: 14px 0 6px;
+      font-size: 11.5px;
       font-weight: 700;
+      letter-spacing: 0.4px;
       color: #334155;
       text-transform: uppercase;
     }
@@ -440,6 +574,14 @@
     }
 
     @media (max-width: 640px) {
+      .login-wrap {
+        margin: 24px auto;
+      }
+
+      .login-body {
+        padding: 20px 20px 26px;
+      }
+
       .header {
         flex-direction: column;
         align-items: flex-start;
@@ -469,22 +611,78 @@
   </style>
 </head>
 <body>
-  <!-- Halaman Login -->
+  <!-- Halaman Login Modern -->
   <div class="login-wrap" id="loginScreen">
     <form class="login-box" onsubmit="handleLogin(event)">
-      <div class="login-badge">BKD Prov. Kalimantan Selatan</div>
-      <h2>Login Aplikasi SPMT</h2>
-      <p class="sub">Silakan masukkan username dan password untuk mengakses aplikasi.</p>
+      <div class="login-banner">
+        <img
+          class="login-logo"
+          src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png"
+          alt="Logo Pemprov Kalsel"
+          onerror="this.style.display='none'"
+        >
+        <div><span class="login-badge">BKD Prov. Kalimantan Selatan</span></div>
+        <h2>Login Aplikasi SPMT</h2>
+        <p class="sub">Masuk untuk mengelola &amp; mencetak Surat Pernyataan Melaksanakan Tugas</p>
+      </div>
 
-      <label for="loginUser">Username</label>
-      <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="username" required>
+      <div class="login-body">
+        <label for="loginUser">Username</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </span>
+          <input type="text" id="loginUser" placeholder="Masukkan username" autocomplete="username" required>
+        </div>
 
-      <label for="loginPass">Password</label>
-      <input type="password" id="loginPass" placeholder="Masukkan password" autocomplete="current-password" required>
+        <label for="loginPass">Password</label>
+        <div class="input-group">
+          <span class="input-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </span>
+          <input type="password" id="loginPass" placeholder="Masukkan password" autocomplete="current-password" required>
+          <button
+            type="button"
+            class="toggle-pass"
+            id="togglePassBtn"
+            onclick="togglePassword()"
+            title="Intip password"
+            aria-label="Intip password"
+          >
+            <!-- Ikon Mata Tertutup (Default saat password tersembunyi) -->
+            <svg id="iconEyeClosed" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            <!-- Ikon Mata Melek (Muncul saat password diintip) -->
+            <svg id="iconEyeOpen" style="display: none;" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
 
-      <div class="login-error" id="loginError">Username atau password salah. Silakan coba lagi.</div>
+        <div class="login-error" id="loginError">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span>Username atau password salah. Silakan coba lagi.</span>
+        </div>
 
-      <button type="submit" class="btn-login">Masuk ke Aplikasi</button>
+        <button type="submit" class="btn-login">Masuk ke Aplikasi &rarr;</button>
+
+        <div class="login-footer">
+          Badan Kepegawaian Daerah Provinsi Kalimantan Selatan
+        </div>
+      </div>
     </form>
   </div>
 
@@ -611,7 +809,7 @@
 
   <script>
     const AUTH_USER = "admin";
-    const AUTH_PASS = "Bkd2027";
+    const AUTH_PASS = "bkd2026";
     const SESSION_KEY = "spmt_bkd_logged_in";
 
     const BULAN_ID = [
@@ -622,6 +820,20 @@
     const LOGO_KALSEL_URL = "https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png";
 
     let pakaiParaf = true;
+
+    function togglePassword() {
+      const passInput = document.getElementById("loginPass");
+      const eyeClosed = document.getElementById("iconEyeClosed");
+      const eyeOpen = document.getElementById("iconEyeOpen");
+      const toggleBtn = document.getElementById("togglePassBtn");
+
+      const isHidden = passInput.type === "password";
+      passInput.type = isHidden ? "text" : "password";
+      eyeClosed.style.display = isHidden ? "none" : "block";
+      eyeOpen.style.display = isHidden ? "block" : "none";
+      toggleBtn.title = isHidden ? "Sembunyikan password" : "Intip password";
+      toggleBtn.setAttribute("aria-label", toggleBtn.title);
+    }
 
     function syncAuthView() {
       const isLoggedIn = sessionStorage.getItem(SESSION_KEY) === "1";
@@ -639,9 +851,12 @@
         sessionStorage.setItem(SESSION_KEY, "1");
         errorEl.style.display = "none";
         document.getElementById("loginPass").value = "";
+        document.getElementById("loginPass").type = "password";
+        document.getElementById("iconEyeClosed").style.display = "block";
+        document.getElementById("iconEyeOpen").style.display = "none";
         syncAuthView();
       } else {
-        errorEl.style.display = "block";
+        errorEl.style.display = "flex";
       }
     }
 
@@ -650,6 +865,9 @@
       document.getElementById("hasil").style.display = "none";
       document.getElementById("loginUser").value = "";
       document.getElementById("loginPass").value = "";
+      document.getElementById("loginPass").type = "password";
+      document.getElementById("iconEyeClosed").style.display = "block";
+      document.getElementById("iconEyeOpen").style.display = "none";
       document.getElementById("loginError").style.display = "none";
       syncAuthView();
     }

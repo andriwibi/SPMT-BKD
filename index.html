@@ -1,63 +1,304 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Login - SPMT BKD Kalsel</title>
-<style>
-*{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;background:#eef2ff;margin:0;padding:16px;min-height:100vh;display:flex;align-items:center;justify-content:center;transition:.3s}
-.wrap{width:100%;max-width:420px}
-.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.12)}
-.header{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;text-align:center;padding:52px 20px 22px;position:relative}
-.header img{width:74px;height:84px;object-fit:contain;background:#fff;border-radius:50%;padding:6px}
-.header h2{margin:12px 0 0;font-size:19px;letter-spacing:.5px;line-height:1.3}
-.badge-bkd{display:inline-block;margin-top:10px;background:#facc15;color:#1e293b;font-size:11px;font-weight:800;letter-spacing:1px;padding:6px 12px;border-radius:999px}
-.btn-gelap{position:absolute!important;top:14px!important;right:14px!important;z-index:10;background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.4);padding:8px 12px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer}
-.body{padding:22px}
-.body h3{margin:0;text-align:center;font-size:19px;color:#0f172a}
-.body p{margin:6px 0 18px;text-align:center;font-size:13px;color:#64748b}
-label{font-size:12px;font-weight:800;color:#334155;display:block;margin:14px 0 6px;text-transform:uppercase}
-input{width:100%;padding:13px;border:2px solid #e2e8f0;border-radius:12px;font-size:14px;background:#f8fafc;outline:none}
-input:focus{border-color:#3b82f6;background:#fff}
-.btn-masuk{width:100%;padding:14px;border:0;border-radius:12px;background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:18px}
-.help{text-align:center;font-size:13px;color:#64748b;margin-top:14px}
-.help a{color:#2563eb;text-decoration:none;font-weight:700}
-.footer{text-align:center;font-size:11px;color:#94a3b8;margin-top:16px;line-height:1.5}
-/* DARK MODE */
-body.dark{background:#0f172a}
-body.dark .card{background:#1e293b}
-body.dark .body h3{color:#fff}
-body.dark .body p, body.dark .help{color:#94a3b8}
-body.dark label{color:#cbd5e1}
-body.dark input{background:#0f172a;border-color:#334155;color:#fff}
-body.dark .footer{color:#64748b}
-</style></head>
-<body><div class="wrap">
-<div class="card">
-<div class="header">
-<button class="btn-gelap" onclick="toggleGelap()">🌙 Mode Gelap</button>
-<img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png" onerror="this.src='https://via.placeholder.com/74'">
-<h2>BADAN KEPEGAWAIAN<br>DAERAH</h2>
-<span class="badge-bkd">BKD PROV. KALIMANTAN SELATAN</span>
-</div>
-<div class="body">
-<h3>Selamat Datang</h3>
-<p>Sistem SPMT • Pegawai Baru Masuk</p>
-<label>Username</label>
-<input id="user" placeholder="Masukkan username">
-<label>Password</label>
-<input id="pass" type="password" placeholder="Masukkan password">
-<button class="btn-masuk" onclick="login()">Masuk →</button>
-<div class="help">Perlu bantuan? <a href="#">Hubungi Admin</a></div>
-</div>
-</div>
-<div class="footer">© 2026 Badan Kepegawaian Daerah<br>Provinsi Kalimantan Selatan</div>
-</div>
-<script>
-function toggleGelap(){document.body.classList.toggle('dark');var b=document.querySelector('.btn-gelap');b.textContent=document.body.classList.contains('dark')?'☀️ Mode Terang':'🌙 Mode Gelap';}
-function login(){
-var u=document.getElementById('user').value.trim();
-var p=document.getElementById('pass').value.trim();
-if(!u||!p){alert('Isi username & password dulu ngab!');return;}
-// GANTI USERNAME & PASSWORD DI SINI NGAB
-if(u==='admin' && p==='Bkd2027'){window.location.href='spmt.html';}
-else{alert('Username / Password salah!');}
-}
-</script></body></html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - SPMT BKD Kalsel</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background: #eef2ff;
+      margin: 0;
+      padding: 16px;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: .3s;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: #fff;
+      text-align: center;
+      padding: 52px 20px 22px;
+      position: relative;
+    }
+
+    .header img {
+      width: 74px;
+      height: 84px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 50%;
+      padding: 6px;
+    }
+
+    .header h2 {
+      margin: 12px 0 0;
+      font-size: 19px;
+      letter-spacing: .5px;
+      line-height: 1.3;
+    }
+
+    .badge-bkd {
+      display: inline-block;
+      margin-top: 10px;
+      background: #facc15;
+      color: #1e293b;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .btn-gelap {
+      position: absolute !important;
+      top: 14px !important;
+      right: 14px !important;
+      z-index: 10;
+      background: rgba(255, 255, 255, .22);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .4);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .body {
+      padding: 22px;
+    }
+
+    .body h3 {
+      margin: 0;
+      text-align: center;
+      font-size: 19px;
+      color: #0f172a;
+    }
+
+    .body p {
+      margin: 6px 0 18px;
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      display: block;
+      margin: 14px 0 6px;
+      text-transform: uppercase;
+    }
+
+    .pass-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+    }
+
+    .pass-wrap input {
+      padding-right: 44px;
+    }
+
+    input:focus {
+      border-color: #3b82f6;
+      background: #fff;
+    }
+
+    .btn-intip {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: 0;
+      color: #64748b;
+      padding: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-intip:hover {
+      color: #2563eb;
+      background: #eff6ff;
+    }
+
+    .btn-masuk {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    .help {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-top: 14px;
+    }
+
+    .help a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    /* DARK MODE */
+    body.dark {
+      background: #0f172a;
+    }
+
+    body.dark .card {
+      background: #1e293b;
+    }
+
+    body.dark .body h3 {
+      color: #fff;
+    }
+
+    body.dark .body p,
+    body.dark .help {
+      color: #94a3b8;
+    }
+
+    body.dark label {
+      color: #cbd5e1;
+    }
+
+    body.dark input {
+      background: #0f172a;
+      border-color: #334155;
+      color: #fff;
+    }
+
+    body.dark .btn-intip {
+      color: #94a3b8;
+    }
+
+    body.dark .btn-intip:hover {
+      color: #60a5fa;
+      background: rgba(59, 130, 246, .16);
+    }
+
+    body.dark .footer {
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <button type="button" class="btn-gelap" onclick="toggleGelap()">🌙 Mode Gelap</button>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png" onerror="this.style.display='none'">
+        <h2>BADAN KEPEGAWAIAN<br>DAERAH</h2>
+        <span class="badge-bkd">BKD PROV. KALIMANTAN SELATAN</span>
+      </div>
+      <div class="body">
+        <h3>Selamat Datang</h3>
+        <p>Sistem SPMT • Pegawai Baru Masuk</p>
+        <label for="user">Username</label>
+        <input id="user" placeholder="Masukkan username">
+        <label for="pass">Password</label>
+        <div class="pass-wrap">
+          <input id="pass" type="password" placeholder="Masukkan password">
+          <button type="button" class="btn-intip" id="btnIntip" onclick="toggleIntip()" title="Intip password" aria-label="Intip password">
+            <!-- Mata Tertutup -->
+            <svg id="mataTutup" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            <!-- Mata Melek -->
+            <svg id="mataMelek" style="display:none" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="btn-masuk" onclick="login()">Masuk →</button>
+        <div class="help">Perlu bantuan? <a href="#">Hubungi Admin</a></div>
+      </div>
+    </div>
+    <div class="footer">© 2026 Badan Kepegawaian Daerah<br>Provinsi Kalimantan Selatan</div>
+  </div>
+
+  <script>
+    function toggleGelap() {
+      document.body.classList.toggle('dark');
+      var b = document.querySelector('.btn-gelap');
+      b.textContent = document.body.classList.contains('dark') ? '☀️ Mode Terang' : '🌙 Mode Gelap';
+    }
+
+    function toggleIntip() {
+      var input = document.getElementById('pass');
+      var tutup = document.getElementById('mataTutup');
+      var melek = document.getElementById('mataMelek');
+      var sedangSembunyi = input.type === 'password';
+      input.type = sedangSembunyi ? 'text' : 'password';
+      tutup.style.display = sedangSembunyi ? 'none' : 'block';
+      melek.style.display = sedangSembunyi ? 'block' : 'none';
+    }
+
+    function login() {
+      var u = document.getElementById('user').value.trim();
+      var p = document.getElementById('pass').value.trim();
+      if (!u || !p) {
+        alert('Isi username & password dulu ngab!');
+        return;
+      }
+      if (u === 'admin' && p === 'Bkd2027') {
+        window.location.href = 'spmt.html';
+      } else {
+        alert('Username / Password salah!');
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,74 +1,688 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SPMT - BKD KALSEL</title>
-<style>
-*{box-sizing:border-box}body{font-family:Inter,Arial,sans-serif;background:#eef2ff;margin:0;padding:14px}
-.wrap{max-width:820px;margin:0 auto}
-.header{background:linear-gradient(135deg,#1e40af,#3b82f6);color:#fff;border-radius:16px;padding:20px;margin-bottom:14px}
-.header h1{margin:0;font-size:20px}.header p{margin:6px 0 0;opacity:.9;font-size:13px}
-.card{background:#fff;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-label{font-size:12px;font-weight:800;color:#334155;display:block;margin:14px 0 6px;text-transform:uppercase}
-input,textarea{width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;font-size:14px;background:#f8fafc;outline:none}input:focus,textarea:focus{border-color:#3b82f6;background:#fff}
-button{padding:12px 16px;border:0;border-radius:10px;font-weight:800;cursor:pointer;font-size:14px}.btn-blue{background:#2563eb;color:#fff}.btn-green{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;width:100%;padding:15px;font-size:15px}.btn-gray{background:#e2e8f0;color:#334155}.btn-active{background:#1e40af!important;color:#fff!important}
-.row{display:flex;gap:10px}.row>*{flex:1}
-.surat{background:#fff;font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.5;color:#000;width:215mm;min-height:330mm;padding:20mm 22mm 15mm;margin:0 auto;position:relative}
-.kop{display:flex;align-items:center;gap:12px;border-bottom:3px double #000;padding-bottom:8px;text-align:center;justify-content:center}
-.kop img{width:68px;height:78px;object-fit:contain}
-.kop-text{flex:1}.surat table{width:100%;border-collapse:collapse}.surat td{vertical-align:top;padding:1px 2px}
-/* PARAF - SAMA KAYAK CONTOH */
-.surat table.paraf-box{width:190px!important;table-layout:fixed;border:1px solid #000;font-size:9pt;line-height:1.2}
-.surat table.paraf-box td{border:1px solid #000;padding:4px 6px}
-.surat table.paraf-box td.kolom-jabatan{width:130px!important}
-.surat table.paraf-box td.kolom-paraf{width:60px!important;text-align:center}
-.surat table.paraf-box td.baris-sekretaris{height:32px;vertical-align:middle}
-.surat table.paraf-box td.baris-kasub{height:36px;vertical-align:middle}
-@media print{@page{size:215mm 330mm;margin:0}body{background:#fff;padding:0}.no-print{display:none!important}.card{box-shadow:none;border:0;padding:0}.wrap{max-width:none}.surat{margin:0;box-shadow:none;border-radius:0}}
-@media(max-width:600px){.row{flex-direction:column}.surat{width:100%;min-height:auto;padding:16px;font-size:11pt;overflow-x:auto}}
-</style></head>
-<body><div class="wrap">
-<div class="no-print">
-<div class="header"><h1>📄 SPMT - PEGAWAI BARU MASUK</h1><p>BKD Prov. Kalsel • Kertas F4 • Tanpa Excel, Isi Manual Aja • 2 Versi Paraf</p></div>
-<div class="card"><h3 style="margin:0;color:#1e40af">1. Pilih Versi</h3><div class="row" style="margin-top:10px"><button id="btnParaf" class="btn-blue" onclick="setVersi(true)">✅ VERSI 1: PAKAI PARAF HIERARKI</button><button id="btnNoParaf" class="btn-gray" onclick="setVersi(false)">VERSI 2: TANPA PARAF</button></div></div>
-<div class="card"><h3 style="margin:0;color:#1e40af">2. Isi SPMT - Ketik Manual Aja</h3>
-<label>Nomor SPMT</label><input id="noSurat" value="800.1.11/ - Sekr 3-BKD/ 2026">
-<label style="color:#2563eb">--- YANG BERTANDA TANGAN (ATASAN / KEPALA BADAN) ---</label>
-<div class="row"><div><label>Nama Atasan</label><input id="namaAtas" value="NORYADI, S.E., M.Si"></div><div><label>NIP Atasan</label><input id="nipAtas" value="197301271998031002"></div></div>
-<div class="row"><div><label>Pangkat/Gol Atasan</label><input id="golAtas" value="Pembina Tingkat I (IV/b)"></div><div><label>Jabatan Atasan</label><input id="jabAtas" value="Kepala Badan Kepegawaian Daerah"></div></div>
-<label>Instansi</label><input id="instAtas" value="Provinsi Kalimantan Selatan">
-<label style="color:#16a34a">--- PEGAWAI BARU YANG MENYATAKAN ---</label>
-<div class="row"><div><label>Nama Pegawai Baru</label><input id="namaBawah" placeholder="Contoh: FAJAR REZA FAHLEFI, A.Md" value="FAJAR REZA FAHLEFI, A. Md"></div><div><label>NIP Pegawai Baru</label><input id="nipBawah" placeholder="Ketik NIP baru..." value="198907132008011002"></div></div>
-<div class="row"><div><label>Pangkat/Gol Pegawai Baru</label><input id="golBawah" value="Penata (III/c)"></div><div><label>Jabatan Pegawai Baru</label><input id="jabBawah" value="Pengelola Data dan Informasi"></div></div>
-<label>Dasar SK Sekda Nomor</label><input id="skNo" value="800.1.3.3/ 318 / BKD/2026">
-<div class="row"><div><label>Tanggal SK</label><input type="date" id="tglSK" value="2026-11-23"></div><div><label>TMT Mulai Tugas</label><input type="date" id="tmt" value="2026-12-01"></div></div>
-<label>Unit Kerja / Penempatan</label><input id="unit" value="Sub Bagian Tata Usaha, UPTD Penilaian Kompetensi Aparatur Sipil Negara Badan Kepegawaian Daerah Provinsi Kalimantan Selatan">
-<div class="row"><div><label>Tanggal SPMT</label><input type="date" id="tglSurat" value="2026-12-01"></div><div><label>Kota SPMT</label><input id="kota" value="Banjarbaru"></div></div>
-<label>Tembusan (Enter untuk baris baru)</label><textarea id="tembusan" rows="3">1. Sekretaris Daerah Provinsi Kalimantan Selatan.
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPMT - BKD KALSEL</title>
+  <style>
+    :root {
+      --bg-app: #eef2ff;
+      --primary: #1e40af;
+      --primary-hover: #2563eb;
+      --success: #16a34a;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: Inter, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e40af, #3b82f6);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .header p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      opacity: 0.92;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .section-divider {
+      margin: 18px 0 6px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .section-divider.blue {
+      color: var(--primary-hover);
+    }
+
+    .section-divider.green {
+      color: var(--success);
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background-color: #f8fafc;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #3b82f6;
+      background-color: #ffffff;
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .row > * {
+      flex: 1;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    button:hover {
+      opacity: 0.95;
+    }
+
+    .btn-blue {
+      background-color: var(--primary-hover);
+      color: #ffffff;
+    }
+
+    .btn-gray {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-active {
+      background-color: var(--primary) !important;
+      color: #ffffff !important;
+    }
+
+    .btn-green {
+      width: 100%;
+      margin-top: 18px;
+      padding: 15px;
+      font-size: 15px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .btn-print {
+      padding: 14px 28px;
+      font-size: 15px;
+    }
+
+    /* Gaya Dokumen SPMT (Kertas F4: 215mm x 330mm) */
+    .surat {
+      width: 215mm;
+      min-height: 330mm;
+      margin: 0 auto;
+      padding: 18mm 22mm 16mm;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      line-height: 1.45;
+    }
+
+    .kop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding-bottom: 8px;
+      border-bottom: 3px double #000000;
+      text-align: center;
+    }
+
+    .kop img {
+      width: 66px;
+      height: 78px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .kop-text {
+      flex: 1;
+    }
+
+    .kop-instansi {
+      font-size: 12pt;
+      letter-spacing: 0.3px;
+    }
+
+    .kop-badan {
+      font-size: 15pt;
+      font-weight: bold;
+      line-height: 1.2;
+      margin: 1px 0;
+    }
+
+    .kop-alamat {
+      font-size: 9pt;
+      line-height: 1.3;
+    }
+
+    .judul-surat {
+      text-align: center;
+      margin: 14px 0 12px;
+      line-height: 1.35;
+    }
+
+    .surat p {
+      margin: 8px 0;
+    }
+
+    .surat table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .surat td {
+      vertical-align: top;
+      padding: 1px 2px;
+    }
+
+    .biodata-table {
+      margin-left: 40px;
+      width: calc(100% - 40px) !important;
+      margin-bottom: 4px;
+    }
+
+    .label-col {
+      width: 175px;
+    }
+
+    .colon-col {
+      width: 14px;
+    }
+
+    .teks-justifikasi {
+      text-align: justify;
+      text-indent: 36px;
+    }
+
+    /* Kotak Paraf Hierarki */
+    .surat table.paraf-box {
+      width: 215px !important;
+      table-layout: fixed;
+      border: 1px solid #000000;
+      font-size: 9pt;
+      line-height: 1.25;
+    }
+
+    .surat table.paraf-box td {
+      border: 1px solid #000000;
+      padding: 4px 6px;
+      vertical-align: middle;
+    }
+
+    .kolom-jabatan {
+      width: 145px !important;
+    }
+
+    .kolom-paraf {
+      width: 70px !important;
+      text-align: center;
+    }
+
+    .baris-sekretaris {
+      height: 30px;
+    }
+
+    .baris-kasub {
+      height: 44px;
+    }
+
+    .ttd-wrap {
+      margin-top: 16px;
+    }
+
+    .ttd-kanan {
+      width: 52%;
+      padding-left: 28px !important;
+      text-align: left;
+    }
+
+    .ttd-nama {
+      margin-top: 56px;
+      font-weight: bold;
+    }
+
+    .tembusan {
+      margin-top: 16px;
+      font-size: 11.5pt;
+      line-height: 1.4;
+    }
+
+    .print-actions {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .print-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    @media print {
+      @page {
+        size: 215mm 330mm;
+        margin: 0;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .wrap {
+        max-width: none;
+      }
+
+      .card {
+        box-shadow: none;
+        border: 0;
+        padding: 0;
+        margin: 0;
+      }
+
+      .surat {
+        margin: 0;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .row {
+        flex-direction: column;
+      }
+
+      .surat {
+        width: 100%;
+        min-height: auto;
+        padding: 16px;
+        font-size: 11pt;
+        overflow-x: auto;
+      }
+
+      .biodata-table {
+        margin-left: 20px;
+        width: calc(100% - 20px) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="no-print">
+      <div class="header">
+        <h1>SPMT - Pegawai Baru Masuk</h1>
+        <p>BKD Prov. Kalimantan Selatan &bull; Kertas F4 &bull; Input Manual &bull; 2 Versi Paraf</p>
+      </div>
+
+      <div class="card">
+        <h3>1. Pilih Versi</h3>
+        <div class="row">
+          <button type="button" id="btnParaf" class="btn-blue btn-active" onclick="setVersi(true)">
+            Versi 1: Pakai Paraf Hierarki
+          </button>
+          <button type="button" id="btnNoParaf" class="btn-gray" onclick="setVersi(false)">
+            Versi 2: Tanpa Paraf
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>2. Isi Data SPMT</h3>
+
+        <label for="noSurat">Nomor SPMT</label>
+        <input type="text" id="noSurat" value="800.1.11/          - Sekr.3-BKD/ 2026">
+
+        <div class="section-divider blue">--- Yang Bertanda Tangan (Atasan / Kepala Badan) ---</div>
+        <div class="row">
+          <div>
+            <label for="namaAtas">Nama Atasan</label>
+            <input type="text" id="namaAtas" value="NORYADI, S.E, M.Si">
+          </div>
+          <div>
+            <label for="nipAtas">NIP Atasan</label>
+            <input type="text" id="nipAtas" value="197301271998031002">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="golAtas">Pangkat/Gol Ruang Atasan</label>
+            <input type="text" id="golAtas" value="Pembina Tingkat I (IV/b)">
+          </div>
+          <div>
+            <label for="jabAtas">Jabatan Atasan</label>
+            <input type="text" id="jabAtas" value="Kepala Badan Kepegawaian Daerah Provinsi Kalimantan Selatan">
+          </div>
+        </div>
+
+        <div class="section-divider green">--- Pegawai Baru Yang Dinyatakan ---</div>
+        <div class="row">
+          <div>
+            <label for="namaBawah">Nama Pegawai Baru</label>
+            <input type="text" id="namaBawah" value="FAJAR REZA FAHLEFI, A. Md">
+          </div>
+          <div>
+            <label for="nipBawah">NIP Pegawai Baru</label>
+            <input type="text" id="nipBawah" value="198607132008011002">
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="golBawah">Pangkat/Golongan Ruang Pegawai</label>
+            <input type="text" id="golBawah" value="Penata / (III.C)">
+          </div>
+          <div>
+            <label for="jabBawah">Jabatan Pegawai Baru</label>
+            <input type="text" id="jabBawah" value="Pengolah Data dan Informasi">
+          </div>
+        </div>
+
+        <label for="skNo">Dasar SK Sekretaris Daerah Nomor</label>
+        <input type="text" id="skNo" value="800.1.3.3/ 318 /BKD/2026">
+
+        <div class="row">
+          <div>
+            <label for="tglSK">Tanggal SK</label>
+            <input type="date" id="tglSK" value="2026-11-23">
+          </div>
+          <div>
+            <label for="tmt">TMT Mulai Tugas</label>
+            <input type="date" id="tmt" value="2026-12-01">
+          </div>
+        </div>
+
+        <label for="unit">Unit Kerja / Penempatan</label>
+        <input type="text" id="unit" value="Sub Bagian Tata Usaha UPTD Penilaian Kompetensi Aparatur Sipil Negara Badan Kepegawaian Daerah Provinsi Kalimantan Selatan">
+
+        <div class="row">
+          <div>
+            <label for="tglSurat">Tanggal SPMT</label>
+            <input type="date" id="tglSurat" value="2026-12-01">
+          </div>
+          <div>
+            <label for="kota">Kota SPMT</label>
+            <input type="text" id="kota" value="Banjarbaru">
+          </div>
+        </div>
+
+        <label for="tembusan">Tembusan (Enter untuk baris baru)</label>
+        <textarea id="tembusan" rows="3">1. Sekretaris Daerah Provinsi Kalimantan Selatan.
 2. Inspektur Daerah Provinsi Kalimantan Selatan.
 3. Kepala Badan Pengelolaan Keuangan dan Aset Daerah Provinsi Kalimantan Selatan.</textarea>
-<label>Paraf Hierarki - Baris 1</label><input id="paraf1" value="Sekretaris">
-<label>Paraf Hierarki - Baris 2</label><input id="paraf2" value="Kepala Sub Bagian Umum dan Kepegawaian">
-<br><br><button class="btn-green" onclick="buat()">👁️ LIHAT & CETAK SPMT →</button></div>
-</div>
-<div class="card" id="hasil" style="display:none"></div>
-</div>
-<script>
-var pakaiParaf=true;
-function fmtTgl(v){if(!v)return '-';var d=new Date(v);if(isNaN(d))return v;var b=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];return d.getDate()+' '+b[d.getMonth()]+' '+d.getFullYear();}
-function setVersi(p){pakaiParaf=p;document.getElementById('btnParaf').className=p?'btn-blue btn-active':'btn-gray';document.getElementById('btnNoParaf').className=!p?'btn-blue btn-active':'btn-gray';if(document.getElementById('hasil').style.display!=='none')buat();}
-function buat(){
-var parafHtml = pakaiParaf ? '<table class="paraf-box"><tr><td colspan="2">Paraf hierarki</td></tr><tr><td class="kolom-jabatan baris-sekretaris">'+document.getElementById('paraf1').value+'</td><td class="kolom-paraf baris-sekretaris"></td></tr><tr><td class="kolom-jabatan baris-kasub">'+document.getElementById('paraf2').value+'</td><td class="kolom-paraf baris-kasub"></td></tr></table>' : '<div></div>';
-var h=document.getElementById('hasil');h.style.display='block';
-h.innerHTML='<div class="surat">'
-+'<div class="kop"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png" onerror="this.style.display=\'none\'"><div class="kop-text"><div style="font-size:11pt">PEMERINTAH PROVINSI KALIMANTAN SELATAN</div><div style="font-size:14pt;font-weight:bold">BADAN KEPEGAWAIAN DAERAH</div><div style="font-size:9pt">Alamat : Jalan ... Telp (0511) 4772059 Fax 4774870<br>Website : bkd.kalselprov.go.id - e-mail : bkdkalselprov@gmail.com</div></div></div>'
-+'<div style="text-align:center;margin:16px 0"><b><u>SURAT PERNYATAAN MELAKSANAKAN TUGAS</u></b><br>Nomor : '+document.getElementById('noSurat').value+'</div>'
-+'<p>Yang bertanda tangan di bawah ini :</p>'
-+'<table style="margin-left:40px;width:calc(100% - 40px)"><tr><td style="width:165px">N a m a</td><td style="width:12px">:</td><td><b>'+document.getElementById('namaAtas').value+'</b></td></tr><tr><td>NIP</td><td>:</td><td>'+document.getElementById('nipAtas').value+'</td></tr><tr><td>Pangkat/Gol ruang</td><td>:</td><td>'+document.getElementById('golAtas').value+'</td></tr><tr><td>Jabatan</td><td>:</td><td>'+document.getElementById('jabAtas').value+'</td></tr><tr><td>Instansi</td><td>:</td><td>'+document.getElementById('instAtas').value+'</td></tr></table>'
-+'<p>Dengan ini menyatakan dengan sesungguhnya bahwa :</p>'
-+'<table style="margin-left:40px;width:calc(100% - 40px)"><tr><td style="width:165px">N a m a</td><td style="width:12px">:</td><td><b>'+document.getElementById('namaBawah').value+'</b></td></tr><tr><td>NIP</td><td>:</td><td>'+document.getElementById('nipBawah').value+'</td></tr><tr><td>Pangkat/Golongan ruang</td><td>:</td><td>'+document.getElementById('golBawah').value+'</td></tr><tr><td>Jabatan</td><td>:</td><td>'+document.getElementById('jabBawah').value+'</td></tr></table>'
-+'<p style="text-align:justify">Berdasarkan Surat Keputusan Sekretaris Daerah Nomor : '+document.getElementById('skNo').value+' tanggal '+fmtTgl(document.getElementById('tglSK').value)+' terhitung mulai tanggal '+fmtTgl(document.getElementById('tmt').value)+' telah nyata melaksanakan tugas sebagai '+document.getElementById('jabBawah').value+' pada '+document.getElementById('unit').value+'.</p>'
-+'<p style="text-align:justify">Demikian Surat Pernyataan Melaksanakan Tugas ini saya buat dengan sesungguhnya dengan mengingat sumpah jabatan/pegawai negeri sipil dan apabila di kemudian hari isi surat pernyataan ini ternyata tidak benar yang berakibat kerugian bagi negara, maka saya bersedia menanggung kerugian tersebut.</p>'
-+'<table style="margin-top:14px"><tr><td style="width:50%;vertical-align:bottom">'+parafHtml+'</td><td style="text-align:left">'+document.getElementById('kota').value+', '+fmtTgl(document.getElementById('tglSurat').value)+'<br>Kepala Badan Kepegawaian Daerah<br>Provinsi Kalimantan Selatan,<br><br><br><br><b><u>'+document.getElementById('namaAtas').value+'</u></b><br>'+document.getElementById('golAtas').value+'<br>NIP. '+document.getElementById('nipAtas').value+'</td></tr></table>'
-+'<div style="margin-top:18px"><u>Tembusan :</u><br>'+document.getElementById('tembusan').value.replace(/\n/g,'<br>')+'</div></div>'
-+'<br><div class="no-print" style="text-align:center"><button class="btn-blue" onclick="window.print()" style="padding:14px 28px;font-size:16px">🖨️ CETAK F4 / SAVE PDF</button><p style="font-size:12px;color:#64748b">Versi: '+(pakaiParaf?'PAKAI PARAF HIERARKI':'TANPA PARAF')+' • Kertas F4 • Pas print pilih F4 / Folio, Margin: None</p></div>';
-window.scrollTo(0,h.offsetTop);}
-</script></body></html>
+
+        <label for="paraf1">Paraf Hierarki - Baris 1</label>
+        <input type="text" id="paraf1" value="Sekretaris">
+
+        <label for="paraf2">Paraf Hierarki - Baris 2</label>
+        <input type="text" id="paraf2" value="Kepala Sub Bagian Umum dan Kepegawaian">
+
+        <button type="button" class="btn-green" onclick="buatSurat()">
+          Lihat &amp; Cetak SPMT
+        </button>
+      </div>
+    </div>
+
+    <div class="card" id="hasil" style="display: none;"></div>
+  </div>
+
+  <script>
+    const BULAN_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const LOGO_KALSEL_URL = "https://upload.wikimedia.org/wikipedia/commons/9/9d/Lambang_Provinsi_Kalimantan_Selatan.png";
+
+    let pakaiParaf = true;
+
+    function getVal(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatTanggal(isoDate) {
+      if (!isoDate) return "-";
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      const year = Number(parts[0]);
+      const monthIndex = Number(parts[1]) - 1;
+      const day = Number(parts[2]);
+      if (!BULAN_ID[monthIndex]) return isoDate;
+      return `${day} ${BULAN_ID[monthIndex]} ${year}`;
+    }
+
+    function setVersi(enabled) {
+      pakaiParaf = enabled;
+      document.getElementById("btnParaf").className = enabled ? "btn-blue btn-active" : "btn-gray";
+      document.getElementById("btnNoParaf").className = !enabled ? "btn-blue btn-active" : "btn-gray";
+
+      const hasilEl = document.getElementById("hasil");
+      if (hasilEl.style.display !== "none") {
+        buatSurat();
+      }
+    }
+
+    function renderParafBox(paraf1, paraf2) {
+      if (!pakaiParaf) return "<div></div>";
+
+      return `
+        <table class="paraf-box">
+          <tr>
+            <td colspan="2">Paraf hierarki</td>
+          </tr>
+          <tr>
+            <td class="kolom-jabatan baris-sekretaris">${escapeHtml(paraf1)}</td>
+            <td class="kolom-paraf baris-sekretaris"></td>
+          </tr>
+          <tr>
+            <td class="kolom-jabatan baris-kasub">${escapeHtml(paraf2)}</td>
+            <td class="kolom-paraf baris-kasub"></td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function buatSurat() {
+      const noSurat = escapeHtml(getVal("noSurat"));
+      const namaAtas = escapeHtml(getVal("namaAtas"));
+      const nipAtas = escapeHtml(getVal("nipAtas"));
+      const golAtas = escapeHtml(getVal("golAtas"));
+      const jabAtas = escapeHtml(getVal("jabAtas"));
+
+      const namaBawah = escapeHtml(getVal("namaBawah"));
+      const nipBawah = escapeHtml(getVal("nipBawah"));
+      const golBawah = escapeHtml(getVal("golBawah"));
+      const jabBawah = escapeHtml(getVal("jabBawah"));
+
+      const skNo = escapeHtml(getVal("skNo"));
+      const tglSK = formatTanggal(getVal("tglSK"));
+      const tmt = formatTanggal(getVal("tmt"));
+      const unit = escapeHtml(getVal("unit"));
+
+      const kota = escapeHtml(getVal("kota"));
+      const tglSurat = formatTanggal(getVal("tglSurat"));
+      const tembusanHtml = escapeHtml(document.getElementById("tembusan").value).replace(/\n/g, "<br>");
+      const paraf1 = getVal("paraf1");
+      const paraf2 = getVal("paraf2");
+
+      const hasilEl = document.getElementById("hasil");
+      hasilEl.style.display = "block";
+
+      hasilEl.innerHTML = `
+        <div class="surat">
+          <header class="kop">
+            <img src="${LOGO_KALSEL_URL}" alt="Lambang Provinsi Kalimantan Selatan" onerror="this.style.display='none'">
+            <div class="kop-text">
+              <div class="kop-instansi">PEMERINTAH PROVINSI KALIMANTAN SELATAN</div>
+              <div class="kop-badan">BADAN KEPEGAWAIAN DAERAH</div>
+              <div class="kop-alamat">
+                Alamat Kantor : Jalan Pangeran Antasari Nomor 5 Banjarbaru Telp (0511) 4772059 Fax. 4774870<br>
+                Website : bkd.kalselprov.go.id - e-mail : bkdkalselprov@gmail.com
+              </div>
+            </div>
+          </header>
+
+          <div class="judul-surat">
+            SURAT PERNYATAAN MELAKSANAKAN TUGAS<br>
+            <u>Nomor :</u>&nbsp;&nbsp;${noSurat}
+          </div>
+
+          <p>Yang bertanda tangan di bawah ini :</p>
+          <table class="biodata-table">
+            <tr>
+              <td class="label-col">N a m a</td>
+              <td class="colon-col">:</td>
+              <td>${namaAtas}</td>
+            </tr>
+            <tr>
+              <td>NIP</td>
+              <td>:</td>
+              <td>${nipAtas}</td>
+            </tr>
+            <tr>
+              <td>Pangkat/Gol ruang</td>
+              <td>:</td>
+              <td>${golAtas}</td>
+            </tr>
+            <tr>
+              <td>Jabatan</td>
+              <td>:</td>
+              <td>${jabAtas}</td>
+            </tr>
+          </table>
+
+          <p>Dengan ini menyatakan dengan sesungguhnya bahwa :</p>
+          <table class="biodata-table">
+            <tr>
+              <td class="label-col">N a m a</td>
+              <td class="colon-col">:</td>
+              <td>${namaBawah}</td>
+            </tr>
+            <tr>
+              <td>NIP</td>
+              <td>:</td>
+              <td>${nipBawah}</td>
+            </tr>
+            <tr>
+              <td>Pangkat/ Golongan ruang</td>
+              <td>:</td>
+              <td>${golBawah}</td>
+            </tr>
+            <tr>
+              <td>Jabatan</td>
+              <td>:</td>
+              <td>${jabBawah}</td>
+            </tr>
+          </table>
+
+          <p class="teks-justifikasi">
+            Berdasarkan Surat Keputusan Sekretaris Daerah Nomor : ${skNo} tanggal ${tglSK}, terhitung mulai tanggal ${tmt} telah nyata menjalankan tugas sebagai ${jabBawah} pada ${unit}.
+          </p>
+
+          <p class="teks-justifikasi">
+            Demikian Surat Pernyataan Melaksanakan Tugas ini saya buat dengan sesungguhnya dengan mengingat sumpah jabatan/pegawai negeri sipil dan apabila di kemudian hari isi surat pernyataan ini ternyata tidak benar yang berakibat kerugian bagi negara, maka saya bersedia menanggung kerugian tersebut.
+          </p>
+
+          <table class="ttd-wrap">
+            <tr>
+              <td style="width: 48%; vertical-align: bottom;">
+                ${renderParafBox(paraf1, paraf2)}
+              </td>
+              <td class="ttd-kanan">
+                ${kota}, ${tglSurat}<br>
+                ${jabAtas},
+                <div class="ttd-nama">${namaAtas}</div>
+                ${golAtas}<br>
+                NIP ${nipAtas}
+              </td>
+            </tr>
+          </table>
+
+          <div class="tembusan">
+            <u>Tembusan :</u><br>
+            ${tembusanHtml}
+          </div>
+        </div>
+
+        <div class="print-actions no-print">
+          <button type="button" class="btn-blue btn-print" onclick="window.print()">
+            Cetak F4 / Save PDF
+          </button>
+          <div class="print-note">
+            Versi: ${pakaiParaf ? "Pakai Paraf Hierarki" : "Tanpa Paraf"} &bull; Kertas F4 (215mm &times; 330mm) &bull; Pilih Margin: None
+          </div>
+        </div>
+      `;
+
+      hasilEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  </script>
+</body>
+</html>

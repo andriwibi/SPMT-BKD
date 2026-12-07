@@ -288,9 +288,14 @@
       margin-top: 16px;
     }
 
+    .ttd-kiri {
+      width: 42%;
+      vertical-align: bottom;
+    }
+
     .ttd-kanan {
-      width: 52%;
-      padding-left: 28px !important;
+      width: 58%;
+      padding-left: 56px !important;
       text-align: left;
     }
 
@@ -371,6 +376,10 @@
       .biodata-table {
         margin-left: 20px;
         width: calc(100% - 20px) !important;
+      }
+
+      .ttd-kanan {
+        padding-left: 16px !important;
       }
     }
   </style>
@@ -682,7 +691,7 @@
 
           <table class="ttd-wrap">
             <tr>
-              <td style="width: 48%; vertical-align: bottom;">
+              <td class="ttd-kiri">
                 ${renderParafBox(paraf1, paraf2)}
               </td>
               <td class="ttd-kanan">

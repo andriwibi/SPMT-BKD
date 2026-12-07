@@ -294,6 +294,14 @@
       text-align: left;
     }
 
+    .ttd-jabatan-baris {
+      display: block;
+    }
+
+    .ttd-jabatan-lanjutan {
+      display: block;
+    }
+
     .ttd-nama {
       margin-top: 56px;
       font-weight: bold;
@@ -518,6 +526,22 @@
       return `${day} ${BULAN_ID[monthIndex]} ${year}`;
     }
 
+    function formatJabatanTtd(jabatan) {
+      const marker = "Provinsi ";
+      const idx = jabatan.indexOf(marker);
+      if (idx === -1) {
+        return `<span class="ttd-jabatan-baris">${escapeHtml(jabatan)},</span>`;
+      }
+
+      const barisAwal = jabatan.slice(0, idx).trim();
+      const barisLanjutan = jabatan.slice(idx).trim();
+
+      return `
+        <span class="ttd-jabatan-baris">${escapeHtml(barisAwal)}</span>
+        <span class="ttd-jabatan-lanjutan">${escapeHtml(barisLanjutan)},</span>
+      `;
+    }
+
     function setVersi(enabled) {
       pakaiParaf = enabled;
       document.getElementById("btnParaf").className = enabled ? "btn-blue btn-active" : "btn-gray";
@@ -551,10 +575,16 @@
 
     function buatSurat() {
       const noSurat = escapeHtml(getVal("noSurat"));
-      const namaAtas = escapeHtml(getVal("namaAtas"));
-      const nipAtas = escapeHtml(getVal("nipAtas"));
-      const golAtas = escapeHtml(getVal("golAtas"));
-      const jabAtas = escapeHtml(getVal("jabAtas"));
+      const namaAtasRaw = getVal("namaAtas");
+      const nipAtasRaw = getVal("nipAtas");
+      const golAtasRaw = getVal("golAtas");
+      const jabAtasRaw = getVal("jabAtas");
+
+      const namaAtas = escapeHtml(namaAtasRaw);
+      const nipAtas = escapeHtml(nipAtasRaw);
+      const golAtas = escapeHtml(golAtasRaw);
+      const jabAtas = escapeHtml(jabAtasRaw);
+      const jabAtasTtdHtml = formatJabatanTtd(jabAtasRaw);
 
       const namaBawah = escapeHtml(getVal("namaBawah"));
       const nipBawah = escapeHtml(getVal("nipBawah"));
@@ -657,7 +687,7 @@
               </td>
               <td class="ttd-kanan">
                 ${kota}, ${tglSurat}<br>
-                ${jabAtas},
+                ${jabAtasTtdHtml}
                 <div class="ttd-nama">${namaAtas}</div>
                 ${golAtas}<br>
                 NIP ${nipAtas}

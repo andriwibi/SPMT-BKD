@@ -1135,7 +1135,7 @@
       const monthIndex = Number(parts[1]) - 1;
       const day = Number(parts[2]);
       if (!BULAN_ID[monthIndex]) return isoDate;
-      return ${day} ${BULAN_ID[monthIndex]} ${year};
+      return `${day} ${BULAN_ID[monthIndex]} ${year}`;
     }
 
     function getFormData() {
@@ -1218,7 +1218,7 @@
       editingId = item.id;
       fillFormData(item);
       document.getElementById("editBannerText").textContent =
-        Sedang mengedit: ${item.namaBawah || "(Tanpa Nama)"} — ${item.noSurat || "(Tanpa Nomor)"};
+        `Sedang mengedit: ${item.namaBawah || "(Tanpa Nama)"} — ${item.noSurat || "(Tanpa Nomor)"}`;
       document.getElementById("editBanner").style.display = "flex";
       document.getElementById("btnSimpanArsip").textContent = "Update SPMT";
       document.getElementById("formCard").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1229,7 +1229,7 @@
       const item = list.find(x => x.id === id);
       if (!item) return;
       const label = item.namaBawah || item.noSurat || "data SPMT ini";
-      if (!confirm(Hapus arsip "${label}"?)) return;
+      if (!confirm(`Hapus arsip "${label}"?`)) return;
 
       saveArsipList(list.filter(x => x.id !== id));
       if (editingId === id) kosongkanForm();
@@ -1260,7 +1260,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = arsip-spmt-bkd-${new Date().toISOString().slice(0, 10)}.json;
+      a.download = `arsip-spmt-bkd-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1290,7 +1290,7 @@
             .filter(item => item && typeof item === "object")
             .map((item, idx) => ({
               ...item,
-              id: item.id || spmt_imp_${Date.now()}_${idx},
+              id: item.id || `spmt_imp_${Date.now()}_${idx}`,
               tanggalAcuan: item.tanggalAcuan || item.tglSurat || item.tmt || new Date().toISOString().slice(0, 10)
             }));
 
@@ -1302,15 +1302,15 @@
           const currentList = loadArsip();
           if (currentList.length > 0) {
             const replaceAll = confirm(
-              Ditemukan ${importedItems.length} data SPMT.\n +
-              OK = Timpa seluruh arsip saat ini\n +
-              CANCEL = Gabungkan dengan arsip yang sudah ada
+              `Ditemukan ${importedItems.length} data SPMT.\n` +
+              `OK = Timpa seluruh arsip saat ini\n` +
+              `CANCEL = Gabungkan dengan arsip yang sudah ada`
             );
             if (replaceAll) {
               kosongkanForm();
               saveArsipList(importedItems);
               renderArsip();
-              alert(Berhasil memuat ulang ${importedItems.length} data SPMT.);
+              alert(`Berhasil memuat ulang ${importedItems.length} data SPMT.`);
               return;
             }
           }
@@ -1325,7 +1325,7 @@
           });
           saveArsipList(currentList);
           renderArsip();
-          alert(Berhasil menggabungkan ${importedItems.length} data SPMT.);
+          alert(`Berhasil menggabungkan ${importedItems.length} data SPMT.`);
         } catch (err) {
           alert("Gagal membaca file JSON.");
         }
@@ -1342,8 +1342,8 @@
           .filter(y => y.length === 4)
       )).sort((a, b) => b.localeCompare(a));
 
-      selectTahun.innerHTML = <option value="">Semua Tahun</option> +
-        years.map(y => <option value="${y}">${y}</option>).join("");
+      selectTahun.innerHTML = `<option value="">Semua Tahun</option>` +
+        years.map(y => `<option value="${y}">${y}</option>`).join("");
       if (years.includes(currentVal)) selectTahun.value = currentVal;
     }
 
@@ -1369,7 +1369,7 @@
         if (bulanVal && itemBulan !== bulanVal) return false;
         if (tahunVal && itemTahun !== tahunVal) return false;
         if (cariVal) {
-          const hay = ${item.namaBawah || ""} ${item.noSurat || ""} ${item.nipBawah || ""} ${item.jabBawah || ""}.toLowerCase();
+          const hay = `${item.namaBawah || ""} ${item.noSurat || ""} ${item.nipBawah || ""} ${item.jabBawah || ""}`.toLowerCase();
           if (!hay.includes(cariVal)) return false;
         }
         return true;
@@ -1381,14 +1381,14 @@
 
       document.getElementById("statFiltered").textContent = filtered.length;
       document.getElementById("statFilterDesc").textContent =
-        ${bulanVal ? BULAN_ID[Number(bulanVal) - 1] : "Semua Bulan"} • ${tahunVal || "Semua Tahun"};
+        `${bulanVal ? BULAN_ID[Number(bulanVal) - 1] : "Semua Bulan"} • ${tahunVal || "Semua Tahun"}`;
       document.getElementById("statTotalAll").textContent = list.length;
       document.getElementById("statYearCount").textContent = yearCount;
-      document.getElementById("statYearLabel").textContent = tahunVal ? Tahun ${tahunVal} : "Semua tahun";
+      document.getElementById("statYearLabel").textContent = tahunVal ? `Tahun ${tahunVal}` : "Semua tahun";
 
       const listEl = document.getElementById("arsipList");
       if (filtered.length === 0) {
-        listEl.innerHTML = <div class="empty-state">Belum ada data SPMT yang cocok dengan filter saat ini.</div>;
+        listEl.innerHTML = `<div class="empty-state">Belum ada data SPMT yang cocok dengan filter saat ini.</div>`;
         return;
       }
 
@@ -1420,7 +1420,7 @@
       if (!jabatan) return "";
       const marker = "Provinsi ";
       const idx = jabatan.indexOf(marker);
-      if (idx === -1) return <span class="ttd-jabatan-baris">${escapeHtml(jabatan)},</span>;
+      if (idx === -1) return `<span class="ttd-jabatan-baris">${escapeHtml(jabatan)},</span>`;
       return `
         <span class="ttd-jabatan-baris">${escapeHtml(jabatan.slice(0, idx).trim())}</span>
         <span class="ttd-jabatan-lanjutan">${escapeHtml(jabatan.slice(idx).trim())},</span>
